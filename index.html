@@ -2,13 +2,13 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>SMOKY - Cinematic Animation</title>
+    <title>SMOKY - Cinematic Motion</title>
     <style>
         :root {
-            --bg-color: #050505;
-            --text-color: #e0e0e0;
-            --transition-speed: 0.8s;
-            --stagger-delay: 0.1s;
+            --bg-color: #040404;
+            --text-color: #ffffff;
+            --transition-duration: 1.2s; /* Mais lento para ser mais elegante */
+            --stagger-delay: 0.2s;       /* Delay maior entre letras */
         }
 
         body {
@@ -18,58 +18,52 @@
             align-items: center;
             height: 100vh;
             margin: 0;
-            font-family: 'Inter', sans-serif;
-            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         .smoky-container {
             display: flex;
-            cursor: default;
-            gap: 10px;
+            cursor: pointer;
+            gap: 15px;
         }
 
         .letter {
             display: inline-block;
-            font-size: 8rem;
-            font-weight: 900;
+            font-size: 7rem;
+            font-weight: 800;
             color: var(--text-color);
-            letter-spacing: 5px;
-            transition: 
-                opacity var(--transition-speed) ease-in-out,
-                filter var(--transition-speed) ease-in-out,
-                transform var(--transition-speed) ease-in-out;
+            text-shadow: 0 0 10px rgba(255,255,255,0.1);
             
-            /* Garantir que a volta mantenha a ordem S -> Y */
+            /* Transição base para o retorno */
+            transition: 
+                opacity var(--transition-duration) ease-out,
+                filter var(--transition-duration) ease-out,
+                transform var(--transition-duration) cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Mantém a ordem S -> Y na volta */
             transition-delay: calc(var(--index) * var(--stagger-delay));
         }
 
         /* ESTADO DE DESINTEGRAÇÃO (Hover) */
         .smoky-container:hover .letter {
             opacity: 0;
-            filter: blur(25px) brightness(1.5);
+            /* Desfoque mais denso para parecer fumaça */
+            filter: blur(40px) brightness(2); 
+            
+            /* Movimento: Muito mais para cima e para a direita */
             transform: 
-                rotate(15deg) 
-                translateY(-40px) 
-                translateX(20px) 
-                scale(1.2);
+                translateY(-120px) 
+                translateX(60px) 
+                rotate(25deg) 
+                scale(1.4);
             
             /* Mantém a ordem S -> Y na ida */
             transition-delay: calc(var(--index) * var(--stagger-delay));
         }
 
-        /* Ajuste de brilho sutil para parecer fumaça iluminada */
-        .letter::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
-            opacity: 0;
-            transition: opacity 0.5s;
-        }
-
-        .smoky-container:hover .letter::after {
-            opacity: 1;
+        /* Efeito de brilho residual */
+        .letter:hover {
+            color: #fff;
         }
 
     </style>
